@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>버스랩 · 1종 대형 기능시험</title>
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('busLabTheme');if(t==='dark'||t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261218-far"></head><body>
+<header><div class="brand"><span data-i="bus"></span>버스랩</div><strong>1종 대형 기능시험</strong>
+<div class="space"></div><button id="view-toggle" title="운전석 시점 (V)" aria-label="운전석 시점" aria-pressed="false">운전석</button><button id="mirror-toggle" aria-controls="mirrors" aria-pressed="true" aria-label="사이드미러 표시 전환" title="사이드미러 표시 전환 (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8q0-3 3-3h10q3 0 3 3v5q0 3-3 3H8l-5-3zM19 12l3 3v5h-4"/></svg><span>미러</span></button><button id="help" data-i="book">조작법</button><button class="icon" id="sound" title="소리 켜기" data-i="mute"></button><div class="sep"></div><button id="reset" data-i="reset">다시 시작</button><button id="pause" class="icon" title="일시정지" data-i="pause"></button></header>
+<div class="layout">
+<div id="veil"></div><aside>
+<div class="asideTop"><h2>연습 코스</h2><span id="count"></span><button id="closeMenu" data-i="close" aria-label="메뉴 닫기"></button></div>
+<div class="progress"><div id="bar"></div></div>
+<nav></nav>
+<div class="asideBottom"><button id="theme" aria-pressed="false"><span class="switch"></span>어두운 화면</button><button class="primary" data-i="flag" id="all">전체 코스 모의시험</button></div>
+</aside>
+<main>
+<section id="plan" aria-label="지도" hidden><canvas id="plan-map" aria-label="버스와 코스를 위에서 바라본 지도"></canvas></section>
+<section class="map"><canvas id="map" aria-label="버스와 코스를 위에서 바라본 주행 화면"></canvas>
+<div class="coach panel"><div class="row"><button id="menu" data-i="list" aria-label="코스 목록"></button><span id="badge"></span><h1></h1><button id="guide" title="코스 설명" data-i="info"></button></div><div id="hint"></div><div id="offset" hidden></div></div>
+<div class="stats panel"><div><span data-i="timer"></span><b id="time"></b></div><i></i><div><span data-i="score"></span><b id="score">100</b>점</div></div>
+<div class="map-controls">
+<div id="exam-panel" hidden><button id="exam-course-map">코스도</button><span id="exam-clock"></span><button id="exam-engine">시동</button><button id="exam-belt">안전띠 해제</button></div><div class="options"><button class="panel" id="trail"><span class="switch"></span>바퀴 궤적</button><button class="panel" id="demo" data-i="play">시범 주행</button></div>
+<div class="tools panel"><button title="확대" id="plus" data-i="plus"></button><button id="minus" title="축소" data-i="minus"></button><button id="center" title="전체 보기" data-i="focus"></button></div>
+</div>
+<div id="toast"></div>
+<div id="deduction" role="alert" hidden></div>
+</section>
+<section id="mirrors" aria-label="실시간 거울">
+<button type="button" class="mirror-view mirror-rear" data-side="-1" data-view="rear" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="mirror-label" data-short="좌 미러">좌측 사이드미러</span><span class="mirror-size" aria-hidden="true">⛶</span></button>
+<button type="button" class="mirror-view mirror-convex" data-side="0" data-view="convex" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="mirror-label" data-short="앞범퍼">앞범퍼 볼록거울</span><span class="mirror-size" aria-hidden="true">⛶</span></button>
+<button type="button" class="mirror-view mirror-rear" data-side="1" data-view="rear" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="mirror-label" data-short="우 미러">우측 사이드미러</span><span class="mirror-size" aria-hidden="true">⛶</span></button>
+<button type="button" class="mirror-view mirror-convex mirror-round" data-side="-1" data-view="convex" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="mirror-label" data-short="좌 볼록">좌측 볼록거울</span><span class="mirror-size" aria-hidden="true">⛶</span></button>
+<button type="button" class="mirror-view mirror-convex mirror-round" data-side="1" data-view="convex" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="mirror-label" data-short="우 볼록">우측 볼록거울</span><span class="mirror-size" aria-hidden="true">⛶</span></button>
+</section>
+<section class="dash">
+<div class="steering">
+<div id="wheel-pad">
+<div id="wheel" role="slider" tabindex="0" aria-label="핸들" aria-valuemin="-1080" aria-valuemax="1080">
+<svg viewBox="-80 -80 160 160">
+<defs>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#435063"/><stop offset=".55" stop-color="#263346"/><stop offset="1" stop-color="#142134"/></linearGradient>
+<linearGradient id="arm" x2="0" y2="1"><stop stop-color="#39475a"/><stop offset="1" stop-color="#202d40"/></linearGradient>
+</defs>
+<circle r="67" stroke="#101b2a" stroke-width="19" fill="none"/>
+<circle r="67" stroke="url(#rim)" stroke-width="16" fill="none"/>
+<path d="M-65 -6 Q-59 -10 -32 -9 L0 -11 32 -9 Q59 -10 65 -6 L63 11 Q22 8 14 62 L-14 62 Q-22 8 -63 11Z" fill="url(#arm)"/>
+<path d="M-54 6 L-29 10 Q-16 16 -10 53 M54 6 L29 10 Q16 16 10 53" fill="none" stroke="#8190a2" stroke-width="3"/>
+<circle r="27" fill="#162134"/><circle cy="-1.5" r="25" fill="url(#rim)" stroke="#506075"/>
+<path d="M-4 -76H4V-58H-4Z" fill="#ffbd46"/>
+<g transform="translate(-11 -12) scale(.92)" id="horn"></g>
+</svg></div>
+<div id="strip" aria-hidden="true"><i class="lock"></i><i class="part"></i><i class="mid"></i><i class="part"></i><i class="lock"></i><b id="strip-knob"></b></div>
+</div>
+<div class="angle"><small>핸들 각도</small><b id="angle">0°</b><button id="straight">중앙 복귀</button></div></div>
+<div class="divider"></div>
+<div class="gauges"><div class="speed"><b id="speed">0</b> km/h</div>
+<div class="indicators"><button data-i="left" id="left" title="좌측 방향지시등 (Q)"></button><button data-i="hazard" id="hazard" title="비상등 (E)"></button><button data-i="right" id="right" title="우측 방향지시등 (F)"></button></div></div>
+<div class="divider second"></div>
+<div class="gears"></div>
+<div class="pedals"><button id="brake"><span class="pad"></span>브레이크<kbd>↓</kbd></button><button id="gas"><span class="pad"></span>가속<kbd>↑</kbd></button></div>
+</section>
+</main></div>
+<div id="alarm" role="alert" hidden><div class="alarm-card"><span id="alarm-title"></span><span id="alarm-step"></span><span class="alarm-time"><span id="alarm-bar"></span></span></div></div>
+<dialog><div class="modalTop"><h2></h2><button id="close" data-i="close" title="닫기"></button></div><article></article><div class="actions"></div></dialog>
+<script src="ui.js?v=20261218-far"></script><script src="drive.js?v=20261218-far"></script><script src="exam-route.js?v=20261218-far"></script><script src="exam-world.js?v=20261218-far"></script><script src="exam-map.js?v=20261218-far"></script><script src="exam-history.js?v=20261218-far"></script><script src="exam.js?v=20261218-far"></script><script src="bus-engine.js?v=20261218-far"></script><script src="audio.js?v=20261218-far"></script><script src="gamepad.js?v=20261218-far"></script><script src="draw.js?v=20261218-far"></script><script src="mirrors.js?v=20261218-far"></script>
+</body></html>
